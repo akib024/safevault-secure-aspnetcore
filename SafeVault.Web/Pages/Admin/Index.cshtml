@@ -1,0 +1,50 @@
+@page
+@model SafeVault.Web.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h1>Admin Dashboard</h1>
+
+@if (Model.StatusMessage is not null)
+{
+    <p class="status" role="status">@Model.StatusMessage</p>
+}
+
+<table class="users">
+    <thead>
+        <tr><th>User</th><th>Roles</th><th>Change roles</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Users)
+        {
+            <tr>
+                <td>
+                    @user.UserName
+                    <br /><small>@user.Email</small>
+                    @if (user.IsLockedOut) { <br /><small class="error">Locked out</small> }
+                </td>
+                <td>@(user.Roles.Count == 0 ? "(none)" : string.Join(", ", user.Roles))</td>
+                <td class="actions">
+                    @foreach (var role in Roles.All)
+                    {
+                        bool has = user.Roles.Contains(role);
+                        bool isOwnAdmin = role == Roles.Admin && user.Id == Model.CurrentUserId;
+                        @* Each button is a POST form with an antiforgery token, so another site can't trigger role changes (CSRF). *@
+                        <form method="post" asp-page-handler="@(has ? "Remove" : "Assign")" class="inline">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            <input type="hidden" name="role" value="@role" />
+                            <button type="submit" class="small @(has ? "remove" : "")" disabled="@isOwnAdmin">
+                                @(has ? "−" : "+") @role
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@if (Model.Users.Count == SafeVault.Web.Security.UserRoleService.MaxListedUsers)
+{
+    <p><small>Showing the first @SafeVault.Web.Security.UserRoleService.MaxListedUsers users.</small></p>
+}

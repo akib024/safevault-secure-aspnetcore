@@ -1,0 +1,149 @@
+:root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --text: #1d2330;
+    --muted: #5b6475;
+    --accent: #2457c5;
+    --danger: #b3261e;
+    --border: #d9dde5;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #14171d;
+        --surface: #1d2129;
+        --text: #e6e8ec;
+        --muted: #9aa3b2;
+        --accent: #7ea6ff;
+        --danger: #ff8a80;
+        --border: #333a46;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+nav .brand { font-weight: 700; }
+nav .spacer { flex: 1; }
+nav .who { color: var(--muted); }
+
+a, button.link { color: var(--accent); }
+
+main {
+    max-width: 32rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+label { font-weight: 600; margin-top: 0.5rem; }
+small { color: var(--muted); }
+
+input {
+    padding: 0.5rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+button {
+    margin-top: 1rem;
+    padding: 0.6rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button.link {
+    margin: 0;
+    padding: 0;
+    background: none;
+    font-weight: normal;
+}
+
+form.inline { display: inline; }
+
+main:has(table.users) { max-width: 56rem; }
+
+table.users {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+table.users th, table.users td {
+    padding: 0.6rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+}
+
+td.actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+button.small { margin: 0; padding: 0.25rem 0.6rem; font-size: 0.85rem; }
+button.remove { background: var(--danger); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.status {
+    padding: 0.6rem;
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+}
+
+textarea {
+    padding: 0.5rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+article.item {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+article.item h2 { margin: 0 0 0.25rem; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+/* Keeps the user's line breaks without converting them to HTML. */
+.notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.error, .errors { color: var(--danger); }
+.errors ul { margin: 0; padding-left: 1.2rem; }
+.validation-summary-valid { display: none; }

@@ -1,0 +1,20 @@
+@page
+@using System.Security.Claims
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@{
+    ViewData["Title"] = "Profile";
+    var roles = User.FindAll(ClaimTypes.Role).Select(c => c.Value).ToList();
+}
+
+@* Any signed-in user, including Guests, can see this page. *@
+<h1>Your profile</h1>
+<dl>
+    <dt>Username</dt>
+    <dd>@User.Identity!.Name</dd>
+    <dt>Roles</dt>
+    <dd>@(roles.Count == 0 ? "(none)" : string.Join(", ", roles))</dd>
+</dl>
+@if (!User.IsInRole(Roles.Admin) && !User.IsInRole(Roles.User))
+{
+    <p>Your account has restricted access. Ask an administrator if you need to use the vault.</p>
+}

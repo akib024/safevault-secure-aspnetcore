@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SafeVault</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="brand" asp-page="/Index">SafeVault</a>
+            <a asp-page="/Vault">Vault</a>
+            @* Hiding the link is only for convenience; the Admin pages enforce the role on the server. *@
+            @if (User.IsInRole(Roles.Admin))
+            {
+                <a asp-page="/Admin/Index">Admin</a>
+            }
+            <span class="spacer"></span>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Account/Profile">Profile</a>
+                @* Razor HTML-encodes @-expressions, so a username can never inject markup (XSS). *@
+                <span class="who">Signed in as @User.Identity.Name</span>
+                @* Logout is a POST with an antiforgery token, so another site can't log the user out. *@
+                <form method="post" asp-page="/Account/Logout" class="inline">
+                    <button type="submit" class="link">Log out</button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/Account/Login">Log in</a>
+                <a asp-page="/Account/Register">Register</a>
+            }
+        </nav>
+    </header>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

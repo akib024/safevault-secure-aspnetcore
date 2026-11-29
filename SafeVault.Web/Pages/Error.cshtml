@@ -1,0 +1,9 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@{
+    ViewData["Title"] = "Error";
+}
+
+@* Deliberately generic: exception details and stack traces are logged, never shown (OWASP A10). *@
+<h1>Something went wrong</h1>
+<p>An error occurred while processing your request. Please try again later.</p>

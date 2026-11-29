@@ -1,0 +1,17 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>SafeVault</h1>
+<p>Secure storage for credentials and financial records.</p>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <p><a asp-page="/Vault">Open your vault</a></p>
+}
+else
+{
+    <p><a asp-page="/Account/Login">Log in</a> or <a asp-page="/Account/Register">create an account</a>.</p>
+}

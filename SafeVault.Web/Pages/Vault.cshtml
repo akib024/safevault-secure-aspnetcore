@@ -1,0 +1,59 @@
+@page
+@model SafeVault.Web.Pages.VaultModel
+@{
+    ViewData["Title"] = "Vault";
+}
+
+<h1>Your vault</h1>
+<p>Welcome, @User.Identity!.Name. Only you can see the items in your vault.</p>
+
+@if (Model.StatusMessage is not null)
+{
+    <p class="status" role="status">@Model.StatusMessage</p>
+}
+
+<form method="post" asp-page-handler="Add" class="card">
+    <div asp-validation-summary="ModelOnly" class="errors" role="alert"></div>
+
+    <label asp-for="NewItem.Title">Title</label>
+    <input asp-for="NewItem.Title" maxlength="100" required />
+    <span asp-validation-for="NewItem.Title" class="error"></span>
+
+    <label asp-for="NewItem.Url">Link (optional)</label>
+    <input asp-for="NewItem.Url" type="url" maxlength="2000" placeholder="https://" />
+    <span asp-validation-for="NewItem.Url" class="error"></span>
+
+    <label asp-for="NewItem.Notes">Notes (optional)</label>
+    <textarea asp-for="NewItem.Notes" maxlength="2000" rows="4"></textarea>
+    <span asp-validation-for="NewItem.Notes" class="error"></span>
+
+    <button type="submit">Save item</button>
+</form>
+
+@*
+    XSS rules for user-generated content:
+    - Every value is written with Razor's @, which HTML-encodes it: a script tag is shown as text.
+    - No Html.Raw anywhere. Line breaks in notes are kept with CSS (white-space: pre-wrap), not
+      by turning "\n" into <br> and emitting raw HTML, a classic way XSS creeps back in.
+    - Links are rendered only from URLs that passed the http/https check (Model item Link),
+      because encoding alone doesn't stop href="javascript:...".
+    - rel="noopener noreferrer" stops the linked page from controlling this tab (reverse tabnabbing).
+*@
+@foreach (var item in Model.Items)
+{
+    <article class="item">
+        <h2>@item.Title</h2>
+        @if (item.Link is not null)
+        {
+            <a href="@item.Link.AbsoluteUri" rel="noopener noreferrer nofollow" target="_blank">@item.Link.Host</a>
+        }
+        @if (item.Notes is not null)
+        {
+            <p class="notes">@item.Notes</p>
+        }
+        <form method="post" asp-page-handler="Delete" class="inline">
+            <input type="hidden" name="id" value="@item.Id" />
+            <button type="submit" class="small remove">Delete</button>
+        </form>
+    </article>
+}

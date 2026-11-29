@@ -1,0 +1,14 @@
+<Project>
+  <!-- Build-wide security settings (OWASP A02 Security Misconfiguration, A03 Software Supply Chain Failures) -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <!-- Compiler and NuGet vulnerability warnings fail the build instead of being ignored. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Audit direct AND transitive packages against the GitHub Advisory Database on restore. -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+    <!-- Lock exact resolved versions + content hashes so a tampered or swapped package is detected. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>

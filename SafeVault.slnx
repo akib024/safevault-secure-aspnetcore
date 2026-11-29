@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="SafeVault.Tests/SafeVault.Tests.csproj" />
+  <Project Path="SafeVault.Web/SafeVault.Web.csproj" />
+  <Project Path="SafeVault/SafeVault.csproj" />
+</Solution>
